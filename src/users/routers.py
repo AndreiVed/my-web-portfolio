@@ -1,3 +1,6 @@
+import os
+
+from dotenv import load_dotenv
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -8,6 +11,7 @@ from users.crud import create_user_in_db
 from users.models import User
 from users.schema import UserReadSchema, UserCreateSchema
 
+load_dotenv()
 
 router = APIRouter(
     prefix="/users",
@@ -24,6 +28,11 @@ async def create_user(
     user_data: UserCreateSchema,
     db: AsyncSession = Depends(get_db)
 ):
+    if user_data != os.environ["ADMIN_EMAIL"]:
+        raise HTTPException(
+            status_code=400,
+            detail="Sorry, you have no permission to registration"
+        )
     stmt = await db.execute(
         select(User).where(User.email == user_data.email)
     )
@@ -41,3 +50,5 @@ async def create_user(
     )
 
     return user
+
+# TODO create login, update, retrieve endpoints, and endpoint to addition avatar
