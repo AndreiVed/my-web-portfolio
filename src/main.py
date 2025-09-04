@@ -1,0 +1,21 @@
+from fastapi import FastAPI
+from starlette.responses import FileResponse
+
+app = FastAPI()
+
+# app.include_router(users.router)
+# app.include_router(education.router)
+# app.include_router(projects.router)
+# app.include_router(contacts.router)
+# app.include_router(hobbies.router)
+# app.include_router(send_message.router)
+
+@app.get("/")
+async def root():
+    html_index_page = "index.html"
+    return FileResponse(html_index_page, media_type="text/html")
+
+
+@app.get("/hello/{name}")
+async def say_hello(name: str):
+    return {"message": f"Hello {name}"}
