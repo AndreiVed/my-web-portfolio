@@ -1,9 +1,11 @@
 from fastapi import FastAPI
 from starlette.responses import FileResponse
 
+from src.users.routers import router as user_routers
+
 app = FastAPI()
 
-# app.include_router(users.router)
+app.include_router(user_routers)
 # app.include_router(education.router)
 # app.include_router(projects.router)
 # app.include_router(contacts.router)
