@@ -28,7 +28,7 @@ async def create_user(
     user_data: UserCreateSchema,
     db: AsyncSession = Depends(get_db)
 ):
-    if user_data != os.environ["ADMIN_EMAIL"]:
+    if user_data.email != os.environ["ADMIN_EMAIL"]:
         raise HTTPException(
             status_code=400,
             detail="Sorry, you have no permission to registration"
