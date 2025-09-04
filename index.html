@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Ім'я та Прізвище - Python-розробник</title>
+    <!-- Підключаємо Tailwind CSS для сучасного дизайну та адаптивності -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header та Навігація -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-indigo-600 rounded-lg p-2 hover:bg-gray-100 transition-colors">
+                Ваше ім'я
+            </a>
+            <div class="flex items-center space-x-4">
+                <a href="#about" class="px-3 py-2 text-gray-700 hover:text-indigo-600 transition-colors" id="navAbout">Про мене</a>
+                <a href="#hobbies" class="px-3 py-2 text-gray-700 hover:text-indigo-600 transition-colors" id="navHobbies">Захоплення</a>
+                <a href="#projects" class="px-3 py-2 text-gray-700 hover:text-indigo-600 transition-colors" id="navProjects">Проєкти</a>
+                <a href="#contact" class="px-3 py-2 text-gray-700 hover:text-indigo-600 transition-colors" id="navContact">Контакти</a>
+                <!-- Кнопки перемикання мови -->
+                <button id="langUA" class="p-2 font-bold text-gray-700 hover:text-indigo-600 transition-colors">UA</button>
+                <button id="langEN" class="p-2 font-bold text-gray-700 hover:text-indigo-600 transition-colors">EN</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="container mx-auto px-4 py-16 md:py-24">
+        <section class="flex flex-col md:flex-row items-center justify-between gap-12 text-center md:text-left">
+            <div class="w-full md:w-1/2 space-y-4">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
+                    <span id="greetingText">Привіт, я</span> <span class="text-indigo-600" id="nameText">Ваше Ім'я</span>.
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600" id="jobTitle">
+                    Python-розробник, який створює ефективні веб-додатки та автоматизовані системи.
+                </p>
+                <div class="flex justify-center md:justify-start space-x-4 pt-4">
+                    <a href="#projects" class="inline-block bg-indigo-600 text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-indigo-700 transition-colors" id="ctaProjects">
+                        Мої проєкти
+                    </a>
+                    <a href="#contact" class="inline-block bg-white text-indigo-600 border border-indigo-600 px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-indigo-50 transition-colors" id="ctaContact">
+                        Зв'язатися
+                    </a>
+                </div>
+            </div>
+            <div class="w-2/3 md:w-1/3">
+                <img src="https://placehold.co/400x400/374151/FFFFFF?text=Ваше+Фото" alt="Фото профілю" class="rounded-full shadow-lg border-4 border-white mx-auto">
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="mt-24 bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900" id="aboutTitle">Про мене</h2>
+                <p class="mt-2 text-gray-600" id="aboutSubtitle">Кілька слів про мій досвід та захоплення.</p>
+            </div>
+            <div class="prose max-w-none text-gray-700 leading-relaxed" id="aboutContent">
+                <p>
+                    Я Python-розробник із X роками досвіду у сфері...
+                    Я маю глибокі знання в таких технологіях, як FastAPI, Django, Flask, SQLAlchemy та інші. Моя пристрасть — це вирішення складних проблем за допомогою елегантного та чистого коду.
+                </p>
+                <p>
+                    Окрім програмування, я цікавлюся...
+                    Я завжди відкритий до нових викликів та можливостей для професійного зростання.
+                </p>
+            </div>
+        </section>
+
+        <!-- Hobbies Section -->
+        <section id="hobbies" class="mt-24 bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900" id="hobbiesTitle">Мої захоплення</h2>
+                <p class="mt-2 text-gray-600" id="hobbiesSubtitle">Окрім кодингу, мене надихає...</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Hobby Card 1 -->
+                <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-lg border border-gray-100">
+                    <span class="text-5xl mb-4">📚</span>
+                    <h3 class="font-bold text-xl text-gray-900" id="hobby1Title">Читання</h3>
+                    <p class="text-gray-600 text-sm mt-2" id="hobby1Desc">Я люблю занурюватися у світ фантастики та науково-популярної літератури.</p>
+                </div>
+                <!-- Hobby Card 2 -->
+                <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-lg border border-gray-100">
+                    <span class="text-5xl mb-4">⛰️</span>
+                    <h3 class="font-bold text-xl text-gray-900" id="hobby2Title">Піший туризм</h3>
+                    <p class="text-gray-600 text-sm mt-2" id="hobby2Desc">Ніщо не допомагає очистити розум краще, ніж прогулянки горами.</p>
+                </div>
+                <!-- Hobby Card 3 -->
+                <div class="flex flex-col items-center text-center p-6 bg-gray-50 rounded-lg border border-gray-100">
+                    <span class="text-5xl mb-4">📸</span>
+                    <h3 class="font-bold text-xl text-gray-900" id="hobby3Title">Фотографія</h3>
+                    <p class="text-gray-600 text-sm mt-2" id="hobby3Desc">Я захоплююся портретною та пейзажною фотографією.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="mt-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900" id="projectsTitle">Мої проєкти</h2>
+                <p class="mt-2 text-gray-600" id="projectsSubtitle">Ось деякі з моїх робіт.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+                    <img src="https://placehold.co/600x400/e5e7eb/6b7280?text=Веб-додаток" alt="Проєкт 1" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-900 mb-2" id="project1Title">Веб-додаток для управління завданнями</h3>
+                        <p class="text-gray-600 text-sm" id="project1Desc">Повноцінний веб-додаток для керування завданнями з авторизацією користувачів та базою даних. Розроблено з використанням Django та PostgreSQL.</p>
+                    </div>
+                </div>
+                <!-- Project Card 2 -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+                    <img src="https://placehold.co/600x400/e5e7eb/6b7280?text=Telegram-бот" alt="Проєкт 2" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-900 mb-2" id="project2Title">Telegram-бот для автоматизації</h3>
+                        <p class="text-gray-600 text-sm" id="project2Desc">Бот, який автоматизує рутинні процеси, як-от збір даних або сповіщення. Створений на Python з використанням бібліотеки `aiogram`.</p>
+                    </div>
+                </div>
+                <!-- Project Card 3 -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+                    <img src="https://placehold.co/600x400/e5e7eb/6b7280?text=Парсер" alt="Проєкт 3" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-900 mb-2" id="project3Title">Парсер даних з веб-сайтів</h3>
+                        <p class="text-gray-600 text-sm" id="project3Desc">Скрипт на Python для збору, обробки та аналізу даних з веб-ресурсів. Використано `requests` та `BeautifulSoup`.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="mt-24 bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900" id="contactTitle">Зв'яжіться зі мною</h2>
+                <p class="mt-2 text-gray-600" id="contactSubtitle">Буду радий співпраці або просто обговорити ідеї.</p>
+            </div>
+            <form id="contactForm" class="max-w-xl mx-auto space-y-6">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700" id="formNameLabel">Ім'я</label>
+                    <input type="text" id="name" name="name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700" id="formEmailLabel">Email</label>
+                    <input type="email" id="email" name="email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
+                </div>
+                <div>
+                    <label for="message" class="block text-sm font-medium text-gray-700" id="formMessageLabel">Повідомлення</label>
+                    <textarea id="message" name="message" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required></textarea>
+                </div>
+                <div class="flex justify-center">
+                    <button type="submit" class="w-full bg-indigo-600 text-white px-4 py-2 rounded-md font-semibold shadow-md hover:bg-indigo-700 transition-colors" id="formSubmit">
+                        Відправити
+                    </button>
+                </div>
+                <div id="statusMessage" class="mt-4 text-center text-sm font-medium hidden"></div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-24">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex justify-center space-x-4 mb-4">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">LinkedIn</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">GitHub</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">Twitter</a>
+            </div>
+            <p id="copyrightText">&copy; 2024 Ваше Ім'я. Усі права захищені.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript для перемикання мови та обробки форми -->
+    <script>
+        const languageData = {
+            'uk': {
+                pageTitle: "Ім'я та Прізвище - Python-розробник",
+                navAbout: "Про мене",
+                navHobbies: "Захоплення",
+                navProjects: "Проєкти",
+                navContact: "Контакти",
+                greetingText: "Привіт, я",
+                jobTitle: "Python-розробник, який створює ефективні веб-додатки та автоматизовані системи.",
+                ctaProjects: "Мої проєкти",
+                ctaContact: "Зв'язатися",
+                aboutTitle: "Про мене",
+                aboutSubtitle: "Кілька слів про мій досвід та захоплення.",
+                aboutContent: `
+                    <p>Я Python-розробник із X роками досвіду у сфері... Я маю глибокі знання в таких технологіях, як FastAPI, Django, Flask, SQLAlchemy та інші. Моя пристрасть — це вирішення складних проблем за допомогою елегантного та чистого коду.</p>
+                    <p>Окрім програмування, я цікавлюся... Я завжди відкритий до нових викликів та можливостей для професійного зростання.</p>
+                `,
+                hobbiesTitle: "Мої захоплення",
+                hobbiesSubtitle: "Окрім кодингу, мене надихає...",
+                hobby1Title: "Читання",
+                hobby1Desc: "Я люблю занурюватися у світ фантастики та науково-популярної літератури.",
+                hobby2Title: "Піший туризм",
+                hobby2Desc: "Ніщо не допомагає очистити розум краще, ніж прогулянки горами.",
+                hobby3Title: "Фотографія",
+                hobby3Desc: "Я захоплююся портретною та пейзажною фотографією.",
+                projectsTitle: "Мої проєкти",
+                projectsSubtitle: "Ось деякі з моїх робіт.",
+                project1Title: "Веб-додаток для управління завданнями",
+                project1Desc: "Повноцінний веб-додаток для керування завданнями з авторизацією користувачів та базою даних. Розроблено з використанням Django та PostgreSQL.",
+                project2Title: "Telegram-бот для автоматизації",
+                project2Desc: "Бот, який автоматизує рутинні процеси, як-от збір даних або сповіщення. Створений на Python з використанням бібліотеки `aiogram`.",
+                project3Title: "Парсер даних з веб-сайтів",
+                project3Desc: "Скрипт на Python для збору, обробки та аналізу даних з веб-ресурсів. Використано `requests` та `BeautifulSoup`.",
+                contactTitle: "Зв'яжіться зі мною",
+                contactSubtitle: "Буду радий співпраці або просто обговорити ідеї.",
+                formNameLabel: "Ім'я",
+                formEmailLabel: "Email",
+                formMessageLabel: "Повідомлення",
+                formSubmit: "Відправити",
+                statusMessageSuccess: "Дякую! Ваше повідомлення відправлено.",
+                copyrightText: "&copy; 2024 Ваше Ім'я. Усі права захищені.",
+            },
+            'en': {
+                pageTitle: "Name Surname - Python Developer",
+                navAbout: "About",
+                navHobbies: "Hobbies",
+                navProjects: "Projects",
+                navContact: "Contact",
+                greetingText: "Hello, I'm",
+                jobTitle: "A Python developer who builds efficient web applications and automated systems.",
+                ctaProjects: "My projects",
+                ctaContact: "Get in touch",
+                aboutTitle: "About Me",
+                aboutSubtitle: "A few words about my experience and passions.",
+                aboutContent: `
+                    <p>I am a Python developer with X years of experience in the field... I have deep knowledge in technologies like FastAPI, Django, Flask, SQLAlchemy, and others. My passion is solving complex problems with elegant and clean code.</p>
+                    <p>In addition to programming, I'm interested in... I am always open to new challenges and opportunities for professional growth.</p>
+                `,
+                hobbiesTitle: "My Hobbies",
+                hobbiesSubtitle: "Beyond coding, I'm inspired by...",
+                hobby1Title: "Reading",
+                hobby1Desc: "I love to immerse myself in the world of fantasy and popular science literature.",
+                hobby2Title: "Hiking",
+                hobby2Desc: "Nothing helps to clear the mind better than walks in the mountains.",
+                hobby3Title: "Photography",
+                hobby3Desc: "I am passionate about portrait and landscape photography.",
+                projectsTitle: "My Projects",
+                projectsSubtitle: "Here are some of my works.",
+                project1Title: "Task Management Web Application",
+                project1Desc: "A full-featured web application for managing tasks with user authentication and a database. Developed using Django and PostgreSQL.",
+                project2Title: "Automation Telegram Bot",
+                project2Desc: "A bot that automates routine processes like data collection or notifications. Built with Python using the `aiogram` library.",
+                project3Title: "Web Scraping Tool",
+                project3Desc: "A Python script for collecting, processing, and analyzing data from web resources. Using `requests` and `BeautifulSoup`.",
+                contactTitle: "Get in Touch",
+                contactSubtitle: "I'd be happy to collaborate or just discuss ideas.",
+                formNameLabel: "Name",
+                formEmailLabel: "Email",
+                formMessageLabel: "Message",
+                formSubmit: "Send",
+                statusMessageSuccess: "Thank you! Your message has been sent.",
+                copyrightText: "&copy; 2024 Your Name. All rights reserved.",
+            }
+        };
+
+        const elementsToTranslate = Object.keys(languageData.uk);
+
+        // Функція для встановлення мови
+        function setLanguage(lang) {
+            localStorage.setItem('lang', lang);
+            document.documentElement.lang = lang; // Зміна атрибуту lang для HTML
+            elementsToTranslate.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    if (id === 'aboutContent') {
+                         element.innerHTML = languageData[lang][id];
+                    } else {
+                        element.textContent = languageData[lang][id];
+                    }
+                }
+            });
+        }
+
+        // Отримати збережену мову або встановити українську за замовчуванням
+        const storedLang = localStorage.getItem('lang') || 'uk';
+        setLanguage(storedLang);
+
+        // Обробники подій для кнопок
+        document.getElementById('langUA').addEventListener('click', () => setLanguage('uk'));
+        document.getElementById('langEN').addEventListener('click', () => setLanguage('en'));
+
+        // Простий JavaScript для обробки форми без бекенду
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Запобігаємо стандартній відправці форми
+
+            const form = event.target;
+            const statusMessage = document.getElementById('statusMessage');
+
+            // Для демонстрації просто показуємо повідомлення, залежно від поточної мови
+            const currentLang = localStorage.getItem('lang') || 'uk';
+            statusMessage.textContent = languageData[currentLang].statusMessageSuccess;
+            statusMessage.classList.remove('hidden');
+            statusMessage.classList.add('text-green-500');
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>
