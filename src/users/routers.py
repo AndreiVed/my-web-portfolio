@@ -2,7 +2,7 @@ import os
 from datetime import timedelta
 
 from dotenv import load_dotenv
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -90,3 +90,26 @@ async def update_user(
 
     return updated_user
 
+
+@router.post("/me/upload_avatar")
+async def upload_file(
+        file: UploadFile = File(...),
+        db: AsyncSession = Depends(get_db),
+        current_user: UserReadSchema = Depends(get_current_user)
+):
+    if not file.content_type.startswith("image/"):
+        raise HTTPException(status_code=400, detail="File is not an image")
+
+    filename = f"user_{current_user.id}.jpg"
+    file_path = os.path.join("static", "avatars", filename)
+    os.makedirs(os.path.dirname(file_path), exist_ok=True)
+
+    content = await file.read()
+    with open(file_path, "wb") as f:
+        f.write(content)
+
+    user = await get_user_by_email(email=str(current_user.email), db=db)
+    user.avatar = f"/static/avatars/{filename}"
+
+    await db.commit()
+    return {"detail": "Avatar uploaded successfully", "avatar_url": user.avatar}
