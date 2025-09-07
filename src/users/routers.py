@@ -52,7 +52,6 @@ async def create_user(
 
     return user
 
-# TODO create login, update, retrieve endpoints, and endpoint to addition avatar
 @router.post("/login", response_model=TokenBaseSchema)
 async def login(
         form_data: OAuth2PasswordRequestForm = Depends(),
