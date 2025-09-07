@@ -1,22 +1,23 @@
 import os
+from datetime import timedelta
 
 from dotenv import load_dotenv
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette import status
 
 from db.database import get_db
-from users.crud import create_user_in_db
+from users.crud import create_user_in_db, get_user_by_email, get_current_user, update_user_in_db
 from users.models import User
-from users.schema import UserReadSchema, UserCreateSchema
+from users.schema import UserReadSchema, UserCreateSchema, TokenBaseSchema, UserUpdateSchema
+from users.security import ACCESS_TOKEN_EXPIRE_MINUTES, create_access_token, verify_password
 
 load_dotenv()
 
-router = APIRouter(
-    prefix="/users",
-    tags=["users"],
-)
+
+router = APIRouter()
 
 
 @router.post(
@@ -52,3 +53,40 @@ async def create_user(
     return user
 
 # TODO create login, update, retrieve endpoints, and endpoint to addition avatar
+@router.post("/login", response_model=TokenBaseSchema)
+async def login(
+        form_data: OAuth2PasswordRequestForm = Depends(),
+        db: AsyncSession = Depends(get_db)
+):
+    db_user = await get_user_by_email(email=form_data.username, db=db)
+
+    if not db_user or not verify_password(plain_password=form_data.password, hashed_password=db_user.hashes_password):
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+    access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    access_token = create_access_token(
+        data={"sub": db_user.email}, expires_delta=access_token_expires
+    )
+    return {"access_token": access_token, "token_type": "bearer"}
+
+
+@router.get("/me", response_model=UserReadSchema)
+async def read_me(current_user: UserReadSchema = Depends(get_current_user)):
+    return current_user
+
+
+@router.patch("/me", response_model=UserReadSchema, status_code=status.HTTP_200_OK)
+async def update_user(
+        user_data: UserUpdateSchema,
+        db: AsyncSession = Depends(get_db),
+        current_user: UserReadSchema = Depends(get_current_user)
+):
+    update_data = user_data.model_dump(exclude_unset=True)
+
+    updated_user = await update_user_in_db(
+        email=str(current_user.email),
+        update_data=update_data,
+        db=db
+    )
+
+    return updated_user
+
