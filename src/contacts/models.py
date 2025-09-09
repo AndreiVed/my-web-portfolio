@@ -2,7 +2,6 @@ from sqlalchemy import Integer, String, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.db.database import Base
-from src.users.models import User
 
 
 class Contact(Base):
