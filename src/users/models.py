@@ -1,7 +1,7 @@
-from typing import Optional
+from typing import Optional, List
 
 from sqlalchemy import String, Text, Integer, Date
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.db.database import Base
 
@@ -17,3 +17,5 @@ class User(Base):
     info: Mapped[Optional[str]] = mapped_column(Text)
     birth_date: Mapped[Optional[Date]] = mapped_column(Date)
     avatar: Mapped[Optional[str]] = mapped_column(String(255))
+
+    contacts: Mapped[List["Contact"]] = relationship("Contact", back_populates="user")
